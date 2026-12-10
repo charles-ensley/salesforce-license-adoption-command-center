@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>PermissionSetLicenseAssign</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Audits paid add-on / feature licenses (CPQ, CRM Analytics, Agentforce/Einstein, etc.) by joining permission set license assignments to their assignee. Part of the License &amp; Adoption Governance command center.</description>
+    <label>Permission Set License Assignments</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>PermissionSetLicense.MasterLabel</field>
+            <table>PermissionSetLicenseAssign</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>PermissionSetLicense.DeveloperName</field>
+            <table>PermissionSetLicenseAssign</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Assignee.Name</field>
+            <table>PermissionSetLicenseAssign</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Assignee.Username</field>
+            <table>PermissionSetLicenseAssign</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Assignee.IsActive</field>
+            <table>PermissionSetLicenseAssign</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Assignee.LastLoginDate</field>
+            <table>PermissionSetLicenseAssign</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Assignee.Email</field>
+            <table>PermissionSetLicenseAssign</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>PermissionSetLicenseAssign</table>
+        </columns>
+        <masterLabel>Permission Set License Assignments</masterLabel>
+    </sections>
+</ReportType>

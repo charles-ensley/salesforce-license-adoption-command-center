@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Dashboard xmlns="http://soap.sforce.com/2006/04/metadata">
+    <backgroundEndColor>#FFFFFF</backgroundEndColor>
+    <backgroundFadeDirection>Diagonal</backgroundFadeDirection>
+    <backgroundStartColor>#FFFFFF</backgroundStartColor>
+    <!--
+      dashboardType LoggedInUser = "View Dashboard As" the viewer (portable, deploys anywhere).
+      For org-wide license governance, change this to SpecifiedUser and add a
+      <runningUser>admin@yourorg.com</runningUser> line below (a System Administrator or a
+      user with "View All Data"); otherwise role-hierarchy filtering will hide other users.
+    -->
+    <dashboardType>LoggedInUser</dashboardType>
+    <description>User adoption and license governance command center. Replaces key metrics from the retired Salesforce Optimizer.</description>
+    <leftSection>
+        <columnSize>Medium</columnSize>
+        <components>
+            <componentType>Metric</componentType>
+            <footer>Active Standard users with no login in 30 days (or never)</footer>
+            <header>License Reclamation Candidates</header>
+            <indicatorHighColor>#C23934</indicatorHighColor>
+            <indicatorLowColor>#54C254</indicatorLowColor>
+            <indicatorMiddleColor>#E07D00</indicatorMiddleColor>
+            <metricLabel>Stale / Never Logged In</metricLabel>
+            <report>License_Adoption_Governance/Stale_And_Never_Logged_In_Users</report>
+        </components>
+        <components>
+            <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
+            <chartAxisRange>Auto</chartAxisRange>
+            <componentType>Bar</componentType>
+            <drillEnabled>true</drillEnabled>
+            <enableHover>true</enableHover>
+            <footer>Assignments per paid add-on / feature license</footer>
+            <header>Paid Add-On License Utilization</header>
+            <legendPosition>Right</legendPosition>
+            <report>License_Adoption_Governance/Paid_AddOn_License_Utilization</report>
+            <showValues>true</showValues>
+            <sortBy>RowValueDescending</sortBy>
+            <title>Add-On Licenses by Type</title>
+        </components>
+    </leftSection>
+    <middleSection>
+        <columnSize>Medium</columnSize>
+        <components>
+            <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
+            <chartAxisRange>Auto</chartAxisRange>
+            <componentType>Column</componentType>
+            <drillEnabled>true</drillEnabled>
+            <enableHover>true</enableHover>
+            <footer>Unique active users logging in, by calendar month (successful logins)</footer>
+            <header>Monthly Active Users (MAU)</header>
+            <legendPosition>Bottom</legendPosition>
+            <report>License_Adoption_Governance/Monthly_Active_Users_MAU</report>
+            <showValues>true</showValues>
+            <sortBy>RowLabelAscending</sortBy>
+            <title>Login Frequency Trend</title>
+        </components>
+    </middleSection>
+    <rightSection>
+        <columnSize>Medium</columnSize>
+        <components>
+            <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
+            <componentType>Table</componentType>
+            <drillEnabled>true</drillEnabled>
+            <footer>Records created in last 30 days, by user (cross-reference with MAU)</footer>
+            <header>Meaningful Adoption</header>
+            <indicatorHighColor>#54C254</indicatorHighColor>
+            <indicatorLowColor>#C23934</indicatorLowColor>
+            <indicatorMiddleColor>#E07D00</indicatorMiddleColor>
+            <report>License_Adoption_Governance/Meaningful_Adoption_Logins_vs_Records</report>
+            <sortBy>RowValueDescending</sortBy>
+            <title>Logins vs. Record Creation</title>
+        </components>
+    </rightSection>
+    <textColor>#000000</textColor>
+    <title>License &amp; Adoption Command Center</title>
+    <titleColor>#000000</titleColor>
+    <titleSize>12</titleSize>
+</Dashboard>

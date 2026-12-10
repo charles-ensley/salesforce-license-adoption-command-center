@@ -1,0 +1,20 @@
+# Salesforce / SFDX
+.sfdx/
+.sf/
+.localdevserver/
+deploy-options.json
+
+# Editors
+.vscode/
+.idea/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

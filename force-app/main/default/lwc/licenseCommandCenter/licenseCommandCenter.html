@@ -1,0 +1,132 @@
+<template>
+    <div class="command-center">
+        <!-- Header -->
+        <div class="cc-header slds-p-around_medium">
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-wrap">
+                <div class="slds-col">
+                    <p class="cc-eyebrow">License &amp; Adoption Governance</p>
+                    <h1 class="cc-title">License Utilization Command Center</h1>
+                    <p class="cc-subtitle">User adoption, login activity, and license reclamation at a glance</p>
+                </div>
+                <div class="slds-col slds-grid slds-grid_vertical-align-center cc-header-actions">
+                    <template lwc:if={generatedAtLabel}>
+                        <span class="cc-timestamp slds-m-right_small">Updated {generatedAtLabel}</span>
+                    </template>
+                    <lightning-button-icon
+                        icon-name="utility:refresh"
+                        variant="border-filled"
+                        alternative-text="Refresh metrics"
+                        title="Refresh metrics"
+                        onclick={handleRefresh}>
+                    </lightning-button-icon>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <template lwc:if={isLoading}>
+            <div class="slds-align_absolute-center slds-p-vertical_x-large">
+                <lightning-spinner alternative-text="Loading metrics" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error -->
+        <template lwc:if={error}>
+            <div class="slds-p-around_medium">
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <span class="slds-assistive-text">error</span>
+                    <lightning-icon icon-name="utility:error" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon>
+                    <h2>Unable to load license metrics. Confirm you have access to the License Command Center permission set.</h2>
+                </div>
+            </div>
+        </template>
+
+        <!-- Content -->
+        <template lwc:if={hasData}>
+            <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                <!-- KPI tiles -->
+                <div class="cc-kpi-grid">
+                    <template for:each={kpis} for:item="kpi">
+                        <div key={kpi.key} class="cc-kpi-card">
+                            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-start">
+                                <p class="kpi-label">{kpi.label}</p>
+                                <lightning-icon icon-name={kpi.icon} size="x-small" class="kpi-icon"></lightning-icon>
+                            </div>
+                            <p class={kpi.accentClass}>{kpi.value}</p>
+                            <p class="kpi-sub">{kpi.sub}</p>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Reclamation callout -->
+                <div class="cc-callout slds-m-top_medium">
+                    <lightning-icon icon-name="utility:money" size="small" class="slds-m-right_small cc-callout-icon"></lightning-icon>
+                    <div>
+                        <p class="cc-callout-title">{reclamationLabel}</p>
+                        <p class="cc-callout-sub">Review stale and never-logged-in users, then reassign or downgrade licenses to recover spend.</p>
+                    </div>
+                </div>
+
+                <!-- Charts row -->
+                <div class="cc-chart-row slds-m-top_medium">
+                    <!-- MAU trend -->
+                    <div class="cc-panel">
+                        <h2 class="cc-panel-title">Monthly Active Users (6-month trend)</h2>
+                        <template lwc:if={hasTrend}>
+                            <div class="cc-bars" role="img" aria-label="Monthly active users trend over the last six months">
+                                <template for:each={trend} for:item="pt">
+                                    <div key={pt.key} class="cc-bar-col">
+                                        <div class="cc-bar-value">{pt.value}</div>
+                                        <div class="cc-bar" style={pt.style}></div>
+                                        <div class="cc-bar-label">{pt.label}</div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        <template lwc:else>
+                            <p class="cc-empty">No login history in the trend window.</p>
+                        </template>
+                    </div>
+
+                    <!-- Add-on licenses -->
+                    <div class="cc-panel">
+                        <h2 class="cc-panel-title">Top Paid Add-On Licenses (active assignees)</h2>
+                        <template lwc:if={hasAddOns}>
+                            <div class="cc-hbars">
+                                <template for:each={addOns} for:item="lic">
+                                    <div key={lic.key} class="cc-hbar-row">
+                                        <span class="cc-hbar-label" title={lic.label}>{lic.label}</span>
+                                        <div class="cc-hbar-track">
+                                            <div class="cc-hbar-fill" style={lic.style}></div>
+                                        </div>
+                                        <span class="cc-hbar-value">{lic.value}</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        <template lwc:else>
+                            <p class="cc-empty">No active permission set license assignments found.</p>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Quick links -->
+                <template lwc:if={hasLinks}>
+                    <div class="cc-links slds-m-top_medium">
+                        <span class="cc-links-label">Open the underlying reports &amp; dashboard:</span>
+                        <template for:each={links} for:item="lnk">
+                            <a key={lnk.key} href={lnk.url} class="cc-link-pill" target="_self">
+                                <lightning-icon
+                                    icon-name={lnk.iconName}
+                                    size="xx-small"
+                                    class="slds-m-right_xx-small">
+                                </lightning-icon>
+                                {lnk.label}
+                            </a>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

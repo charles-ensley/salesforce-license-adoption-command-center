@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <name>3. Paid Add-On License Utilization</name>
+    <description>Audits high-cost feature licenses (CRM Analytics, Agentforce/Einstein, CPQ, Service Cloud, etc.) that are invisible on the standard User License field. Grouped by license, then by assignee last login.</description>
+    <reportType>License_PermSet_Assignments__c</reportType>
+    <format>Summary</format>
+    <scope>organization</scope>
+    <columns>
+        <field>PermissionSetLicenseAssign$Assignee.Name</field>
+    </columns>
+    <columns>
+        <field>PermissionSetLicenseAssign$Assignee.Username</field>
+    </columns>
+    <columns>
+        <field>PermissionSetLicenseAssign$Assignee.IsActive</field>
+    </columns>
+    <columns>
+        <field>PermissionSetLicenseAssign$CreatedDate</field>
+    </columns>
+    <groupingsDown>
+        <dateGranularity>None</dateGranularity>
+        <field>PermissionSetLicenseAssign$PermissionSetLicense.MasterLabel</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>Month</dateGranularity>
+        <field>PermissionSetLicenseAssign$Assignee.LastLoginDate</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <filter>
+        <criteriaItems>
+            <column>PermissionSetLicenseAssign$Assignee.IsActive</column>
+            <operator>equals</operator>
+            <value>true</value>
+        </criteriaItems>
+    </filter>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+</Report>
